@@ -1,5 +1,7 @@
 # Turbotreff 🏁
 
+**Spill nå:** https://vetlebaa.github.io/turbotreff/
+
 Et bilspill for flere spillere. Det vises på TV-en via **AirPlay-skjermspeiling** fra en iPhone, og telefonene til deltakerne er rattene.
 
 - **Moderator-telefonen** åpner *Start på TV-en*, speiles til Apple TV og styrer innstillinger, start og pause.
