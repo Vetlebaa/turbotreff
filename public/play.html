@@ -47,7 +47,7 @@
   <div class="swatches" id="colGrid"></div>
   <h3>Striper</h3>
   <div class="swatches small" id="stripeGrid"></div>
-  <label class="toggle"><input type="checkbox" id="autoGas"><span>Automatisk gass (du trenger bare å styre og bremse)</span></label>
+  <label class="toggle"><input type="checkbox" id="autoGas"><span>Automatisk gass – bilen gasser selv, du styrer med tomlene (anbefalt)</span></label>
   <div class="gfoot">
     <button class="big go" id="readyBtn">Jeg er klar!</button>
     <p class="status" id="gStatus">Velg kjøretøy og farge, og trykk Klar.</p>
@@ -61,25 +61,31 @@
     <div class="lap" id="dLap">Runde –</div>
     <div class="surf" id="dSurf"></div>
   </div>
-  <div class="steer zone">
-    <button data-k="left" aria-label="Venstre"><svg viewBox="0 0 40 40"><path d="M26 6L10 20l16 14" /></svg></button>
-    <button data-k="right" aria-label="Høyre"><svg viewBox="0 0 40 40"><path d="M14 6l16 14-16 14" /></svg></button>
-  </div>
-  <div class="mid zone">
-    <button data-k="item" id="itemBtn" class="round" aria-label="Bruk våpen"><span id="itemIco"></span><small id="itemName">Ingen våpen</small></button>
-    <button data-k="boost" id="boostBtn" class="round boost" aria-label="Boost">
-      <span class="bico"><svg viewBox="0 0 48 48"><path d="M27 3L9 27h12l-4 18 22-26H26z"/></svg></span>
-      <span class="pips" id="pips"></span>
-      <span class="meter"><i id="meter"></i></span>
-    </button>
-  </div>
-  <div class="pedals zone">
-    <button data-k="gas" class="gas" id="gasBtn">GASS</button>
-    <button data-k="brake" class="brake">BREMS</button>
+  <div class="side left">
     <button data-k="drift" class="drift">SLADD</button>
+    <button data-k="left" class="arrow" aria-label="Venstre"><svg viewBox="0 0 40 40"><path d="M26 6L10 20l16 14" /></svg></button>
+  </div>
+  <div class="mid">
+    <div class="acts">
+      <button data-k="item" id="itemBtn" class="round" aria-label="Bruk våpen"><span id="itemIco"></span><small id="itemName">Ingen våpen</small></button>
+      <button data-k="boost" id="boostBtn" class="round boost" aria-label="Boost">
+        <span class="bico"><svg viewBox="0 0 48 48"><path d="M27 3L9 27h12l-4 18 22-26H26z"/></svg></span>
+        <span class="pips" id="pips"></span>
+        <span class="meter"><i id="meter"></i></span>
+      </button>
+    </div>
+    <div class="peds">
+      <button data-k="gas" class="gas" id="gasBtn">GASS</button>
+      <button data-k="brake" class="brake">BREMS</button>
+    </div>
+  </div>
+  <div class="side right">
+    <button data-k="drift" class="drift">SLADD</button>
+    <button data-k="right" class="arrow" aria-label="Høyre"><svg viewBox="0 0 40 40"><path d="M14 6l16 14-16 14" /></svg></button>
   </div>
   <div id="cdOverlay"></div>
   <div id="hitOverlay"></div>
+  <div id="turnPhone"><div><b>📱↻</b>Snu telefonen sidelengs</div></div>
 </section>
 
 <!-- VENT / RESULTAT -->

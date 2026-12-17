@@ -15,7 +15,8 @@ catch { pid = Math.random().toString(36).slice(2, 12); }
 
 const profile = Object.assign({ name: '', veh: 'racer', color: COLORS[Math.floor(Math.random() * 8)], stripe: '#f5f5f5', ready: false }, store.get('profile', {}));
 profile.ready = false;
-let autoGas = store.get('autogas', false);
+let autoGas = store.get('autogas2', true);
+document.body.classList.toggle('autogas', autoGas);
 let net = null, code = null, state = { phase: 'lobby' }, joined = false;
 
 // ------------------------------------------------------------ bli med
@@ -98,7 +99,7 @@ $('colGrid').addEventListener('click', (e) => { const b = e.target.closest('butt
 $('stripeGrid').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; profile.stripe = b.dataset.v; changed(); });
 $('gName').addEventListener('input', (e) => { profile.name = e.target.value.slice(0, 14); store.set('profile', profile); clearTimeout(nameT); nameT = setTimeout(sendProfile, 400); });
 let nameT;
-$('autoGas').addEventListener('change', (e) => { autoGas = e.target.checked; store.set('autogas', autoGas); });
+$('autoGas').addEventListener('change', (e) => { autoGas = e.target.checked; store.set('autogas2', autoGas); document.body.classList.toggle('autogas', autoGas); });
 $('readyBtn').addEventListener('click', () => { profile.ready = !profile.ready; if (!profile.name.trim()) profile.name = 'Fører'; store.set('profile', profile); updateReady(); sendProfile(); wakeLock(); });
 function changed() { store.set('profile', profile); renderGarage(); sendProfile(); }
 

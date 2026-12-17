@@ -205,29 +205,37 @@ body.pad.driving { overflow: hidden; height: 100%; position: fixed; inset: 0; }
 
 #conn { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--bad); color: #fff; text-align: center; padding: calc(env(safe-area-inset-top) + 6px) 8px 6px; font-weight: 700; font-size: .9em; }
 
-/* kjørekontroller */
+/* kjørekontroller – telefonen holdes liggende, pilene i hvert sitt hjørne */
 #drive {
   position: fixed; inset: 0; display: grid; gap: 10px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .75fr) minmax(0, 1.1fr); grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "top top top" "steer mid pedals";
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "l t r" "l m r";
   background: #14161c; transition: box-shadow .2s;
 }
 #drive.shield { box-shadow: inset 0 0 0 6px var(--sky); }
 #drive.stun { box-shadow: inset 0 0 0 6px var(--bad); }
 #drive button { touch-action: none; user-select: none; -webkit-user-select: none; }
-.dtop { grid-area: top; display: flex; align-items: center; gap: 10px; }
+#drive button > * { pointer-events: none; }
+.dtop { grid-area: t; display: flex; align-items: center; justify-content: center; gap: 10px; }
 .dtop .pos b { font-family: var(--disp); font-size: 1.9em; font-weight: 400; color: var(--sun); line-height: 1; }
 .dtop .pos small { color: var(--mute); font-weight: 700; margin-left: 2px; }
 .dtop .lap { background: #1d2029; border-radius: 99px; padding: .2em .8em; font-weight: 700; }
-.dtop .surf { margin-left: auto; color: var(--mute); font-size: .85em; }
-.zone { display: grid; gap: 10px; }
-.steer { grid-area: steer; grid-template-columns: 1fr 1fr; }
-.steer button { background: #252934; border-radius: 22px; display: grid; place-items: center; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); }
-.steer svg { width: 46%; max-width: 90px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
-.mid { grid-area: mid; grid-template-rows: 1fr 1fr; place-items: center; }
-.round { width: min(100%, 30vh, 150px); aspect-ratio: 1; border-radius: 50%; background: #252934; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); position: relative; }
-.round > * { pointer-events: none; }
+.dtop .surf { color: var(--mute); font-size: .85em; }
+.side { display: grid; gap: 10px; grid-template-rows: minmax(0, .9fr) minmax(0, 2.1fr); }
+.side.left { grid-area: l; } .side.right { grid-area: r; }
+.side .arrow { background: #2a2f3b; border-radius: 26px; display: grid; place-items: center; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); }
+.side .arrow svg { width: 52%; max-width: 110px; fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.side .drift { background: #2b4f8a; border-radius: 20px; font-family: var(--disp); font-size: 1em; letter-spacing: .04em; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); }
+.mid { grid-area: m; display: grid; gap: 10px; grid-template-rows: minmax(0, 1fr) minmax(0, .55fr); }
+.acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; place-items: center; }
+.peds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+body.autogas .peds { grid-template-columns: 1fr; }
+body.autogas .peds .gas { display: none; }
+.peds button { border-radius: 20px; font-family: var(--disp); font-size: 1em; letter-spacing: .04em; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); }
+.peds .gas { background: #1f7a43; }
+.peds .brake { background: #7a2230; }
+.round { width: min(100%, 34vh, 150px); aspect-ratio: 1; border-radius: 50%; background: #252934; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); position: relative; }
 #itemIco { width: 52%; height: 52%; display: grid; place-items: center; }
 #itemIco svg { width: 100%; height: 100%; }
 #itemIco .q { font-family: var(--disp); font-size: 2.4em; color: #000; }
@@ -245,11 +253,6 @@ body.pad.driving { overflow: hidden; height: 100%; position: fixed; inset: 0; }
 .pips i.on { background: var(--sun); border-color: var(--sun); }
 .meter { width: 46%; height: 5px; background: #0f1116; border-radius: 3px; overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--sky); width: 0; transition: width .15s; }
-.pedals { grid-area: pedals; grid-template-columns: 1fr 1.25fr; grid-template-rows: 1fr 1fr; grid-template-areas: "drift gas" "brake gas"; }
-.pedals button { border-radius: 22px; font-family: var(--disp); font-size: 1.05em; letter-spacing: .04em; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .35); }
-.pedals .gas { grid-area: gas; background: #1f7a43; }
-.pedals .brake { grid-area: brake; background: #7a2230; }
-.pedals .drift { grid-area: drift; background: #2b4f8a; }
 #drive button.down { filter: brightness(1.45); transform: scale(.97); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .35); }
 #cdOverlay, #hitOverlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font-family: var(--disp); opacity: 0; transition: opacity .2s; }
 #cdOverlay.show { opacity: 1; font-size: 4em; background: rgba(10, 11, 14, .55); color: #fff; }
@@ -258,11 +261,9 @@ body.pad.driving { overflow: hidden; height: 100%; position: fixed; inset: 0; }
 #hitOverlay.hit { background: rgba(255, 84, 104, .35); }
 #hitOverlay.oil { background: rgba(20, 20, 30, .45); }
 #hitOverlay.swap { background: rgba(123, 77, 255, .4); }
-
+#turnPhone { display: none; }
 @media (orientation: portrait) {
-  #drive { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, .7fr) minmax(0, 1fr); grid-template-areas: "top top" "mid mid" "steer pedals"; }
-  .mid { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; }
-  .round { width: min(100%, 22vh, 150px); }
-  .pedals { grid-template-columns: 1fr; grid-template-rows: 1.3fr 1fr 1fr; grid-template-areas: "gas" "drift" "brake"; }
+  #turnPhone { display: grid; place-items: center; position: absolute; inset: 0; background: #14161c; z-index: 5; text-align: center; font-family: var(--disp); font-size: 1.4em; padding: 1em; }
+  #turnPhone b { display: block; font-size: 2.4em; font-weight: 400; margin-bottom: .3em; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
