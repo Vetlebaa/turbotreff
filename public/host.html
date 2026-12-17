@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Turbotreff – TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="host">
+<canvas id="cv"></canvas>
+
+<!-- LOBBY -->
+<div id="lobby" class="screen">
+  <section class="panel joinp">
+    <div class="logo">TURBO<span>TREFF</span></div>
+    <p class="lbl">Gå til</p>
+    <div class="url" id="joinUrl">…</div>
+    <p class="lbl">og skriv koden</p>
+    <div class="code" id="code">····</div>
+    <div id="qr" aria-label="QR-kode for å bli med"></div>
+    <p class="net" id="netStatus">Kobler til …</p>
+  </section>
+
+  <section class="panel playersp">
+    <h2>Førere <span id="pcount">0</span></h2>
+    <div id="plist"></div>
+    <p class="hint" id="emptyHint">Ingen har blitt med ennå. Scan QR-koden med kameraet på telefonen!</p>
+  </section>
+
+  <section class="panel setp">
+    <h2>Innstillinger</h2>
+    <div class="row"><span>Modus</span><div class="seg" data-set="mode">
+      <button data-v="single">Vanlig løp</button><button data-v="gp">Grand Prix</button><button data-v="ko">Utslag</button></div></div>
+    <p class="modeinfo" id="modeInfo"></p>
+    <div class="row col"><span>Bane</span><div class="chips" id="trackChips"></div></div>
+    <p class="trackinfo" id="trackInfo"></p>
+    <div class="row"><span>Runder</span><div class="step" data-set="laps"><button data-d="-1">−</button><b></b><button data-d="1">+</button></div></div>
+    <div class="row" data-only="gp"><span>Antall løp</span><div class="step" data-set="gpRaces"><button data-d="-1">−</button><b></b><button data-d="1">+</button></div></div>
+    <div class="row" data-only="ko"><span>Ute per løp</span><div class="step" data-set="koDrop"><button data-d="-1">−</button><b></b><button data-d="1">+</button></div></div>
+    <div class="row"><span>Datastyrte</span><div class="step" data-set="bots"><button data-d="-1">−</button><b></b><button data-d="1">+</button></div></div>
+    <div class="row"><span>Nivå</span><div class="seg" data-set="level">
+      <button data-v="0">Lett</button><button data-v="1">Middels</button><button data-v="2">Vanskelig</button></div></div>
+    <div class="row"><span>Våpen</span><div class="seg" data-set="items">
+      <button data-v="1">På</button><button data-v="0">Av</button></div></div>
+    <button class="big go" id="startBtn">Start løpet</button>
+    <p class="hint small">Vis på TV: Kontrollsenter → Skjermspeiling → Apple TV. Snu telefonen sidelengs.</p>
+  </section>
+</div>
+
+<!-- HUD UNDER LØP -->
+<div id="hud" class="hidden">
+  <ol id="standings"></ol>
+  <div id="lapinfo"></div>
+  <div id="banner"></div>
+  <div id="feed"></div>
+  <button id="pauseBtn" aria-label="Pause">❚❚</button>
+</div>
+
+<div id="results" class="screen hidden"></div>
+
+<div id="pause" class="overlay hidden">
+  <div class="box">
+    <h2>Pause</h2>
+    <button class="big" id="resumeBtn">Fortsett</button>
+    <button class="big alt" id="restartBtn">Start løpet på nytt</button>
+    <button class="big alt" id="muteBtn">Lyd: på</button>
+    <button class="big danger" id="quitBtn">Avslutt til lobbyen</button>
+  </div>
+</div>
+
+<div id="rotate" class="overlay">
+  <div class="box">
+    <div class="rot-ico">📱↻</div>
+    <h2>Snu telefonen sidelengs</h2>
+    <p>Spillet vises best i liggende format – også på TV-en.</p>
+    <button class="big alt" id="rotOk">Fortsett likevel</button>
+  </div>
+</div>
+
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/host.js"></script>
+</body>
+</html>

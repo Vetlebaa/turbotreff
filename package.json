@@ -1,0 +1,13 @@
+{
+  "name": "bilspill",
+  "version": "1.0.0",
+  "description": "Turbotreff – flerspiller bilspill for Apple TV (AirPlay) med telefoner som kontroller",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.23.3"
+  }
+}

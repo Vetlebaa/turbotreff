@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Turbotreff</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { overflow: auto; background: radial-gradient(120% 70% at 50% 0%, #2a2f3c, #14161c 70%); }
+  main { max-width: 760px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 18px 40px; display: flex; flex-direction: column; gap: 22px; }
+  .logo { font-size: clamp(2.6em, 11vw, 4.4em); text-align: center; }
+  .tag { text-align: center; color: var(--mute); margin: -10px 0 0; font-size: 1.05em; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .choice { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: 22px; text-decoration: none; color: var(--ink); background: #1d2029; border: 2px solid var(--line); transition: transform .1s; }
+  .choice:active { transform: scale(.98); }
+  .choice.tv { background: linear-gradient(140deg, #ff5a36, #c7381c); border: 0; }
+  .choice b { font-family: var(--disp); font-weight: 400; font-size: 1.5em; }
+  .choice span { opacity: .85; font-size: .95em; }
+  .steps { background: #1a1d25; border-radius: 18px; padding: 16px 20px; }
+  .steps h2 { font-family: var(--disp); font-weight: 400; font-size: 1.1em; margin: 0 0 6px; }
+  .steps ol { margin: 0; padding-left: 1.3em; color: #d4d7de; }
+  .steps li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">TURBO<span>TREFF</span></div>
+  <p class="tag">Bilspill for hele gjengen – på TV-en, med telefonene som ratt.</p>
+  <div class="choices">
+    <a class="choice tv" href="host.html"><b>Start på TV-en</b><span>For moderatoren. Denne telefonen speiles til Apple TV og viser banen.</span></a>
+    <a class="choice" href="play.html"><b>Bli med</b><span>Bruk telefonen din som kontroller. Du trenger koden fra TV-en.</span></a>
+  </div>
+  <div class="steps">
+    <h2>Slik kommer dere i gang</h2>
+    <ol>
+      <li>Moderatoren trykker <b>Start på TV-en</b> og snur telefonen sidelengs.</li>
+      <li>Åpne Kontrollsenter → <b>Skjermspeiling</b> → velg Apple TV.</li>
+      <li>De andre scanner QR-koden på TV-en, eller går hit og trykker <b>Bli med</b>.</li>
+      <li>Velg kjøretøy og farge, trykk <b>Klar</b> – og moderatoren starter løpet.</li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14161c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Turbotreff – Kontroller</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;900&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="pad">
+
+<!-- BLI MED -->
+<section id="join" class="pscreen">
+  <div class="logo">TURBO<span>TREFF</span></div>
+  <form id="joinForm" class="card">
+    <label for="codeIn">Spillkode</label>
+    <input id="codeIn" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD" inputmode="text">
+    <label for="nameIn">Ditt navn</label>
+    <input id="nameIn" maxlength="14" autocomplete="nickname" placeholder="F.eks. Kari">
+    <button class="big go" type="submit" id="joinBtn">Bli med</button>
+    <p class="err" id="joinErr"></p>
+  </form>
+  <p class="hint">Koden står på TV-en.</p>
+</section>
+
+<!-- GARASJE -->
+<section id="garage" class="pscreen hidden">
+  <div class="ghead">
+    <canvas id="preview" width="300" height="190" aria-label="Forhåndsvisning av kjøretøyet ditt"></canvas>
+    <div class="gname">
+      <label for="gName">Navn</label>
+      <input id="gName" maxlength="14">
+      <div id="vehDesc"></div>
+      <div id="stats"></div>
+    </div>
+  </div>
+  <h3>Kjøretøy</h3>
+  <div id="vehGrid"></div>
+  <h3>Lakk</h3>
+  <div class="swatches" id="colGrid"></div>
+  <h3>Striper</h3>
+  <div class="swatches small" id="stripeGrid"></div>
+  <label class="toggle"><input type="checkbox" id="autoGas"><span>Automatisk gass (du trenger bare å styre og bremse)</span></label>
+  <div class="gfoot">
+    <button class="big go" id="readyBtn">Jeg er klar!</button>
+    <p class="status" id="gStatus">Velg kjøretøy og farge, og trykk Klar.</p>
+  </div>
+</section>
+
+<!-- KJØRING -->
+<section id="drive" class="hidden">
+  <div class="dtop">
+    <div class="pos"><b id="dPos">–</b><small id="dOf"></small></div>
+    <div class="lap" id="dLap">Runde –</div>
+    <div class="surf" id="dSurf"></div>
+  </div>
+  <div class="steer zone">
+    <button data-k="left" aria-label="Venstre"><svg viewBox="0 0 40 40"><path d="M26 6L10 20l16 14" /></svg></button>
+    <button data-k="right" aria-label="Høyre"><svg viewBox="0 0 40 40"><path d="M14 6l16 14-16 14" /></svg></button>
+  </div>
+  <div class="mid zone">
+    <button data-k="item" id="itemBtn" class="round" aria-label="Bruk våpen"><span id="itemIco"></span><small id="itemName">Ingen våpen</small></button>
+    <button data-k="boost" id="boostBtn" class="round boost" aria-label="Boost">
+      <span class="bico"><svg viewBox="0 0 48 48"><path d="M27 3L9 27h12l-4 18 22-26H26z"/></svg></span>
+      <span class="pips" id="pips"></span>
+      <span class="meter"><i id="meter"></i></span>
+    </button>
+  </div>
+  <div class="pedals zone">
+    <button data-k="gas" class="gas" id="gasBtn">GASS</button>
+    <button data-k="brake" class="brake">BREMS</button>
+    <button data-k="drift" class="drift">SLADD</button>
+  </div>
+  <div id="cdOverlay"></div>
+  <div id="hitOverlay"></div>
+</section>
+
+<!-- VENT / RESULTAT -->
+<section id="wait" class="pscreen hidden">
+  <div class="logo small">TURBO<span>TREFF</span></div>
+  <div class="card center" id="waitBox"></div>
+</section>
+
+<div id="conn" class="hidden">Mistet forbindelsen – kobler til igjen …</div>
+
+<script type="module" src="js/play.js"></script>
+</body>
+</html>
